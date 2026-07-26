@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PhumelelePortfolio")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73a4fc643a6eb923e3dbff5f9d7de3a7ef0f27de")]
 [assembly: System.Reflection.AssemblyProductAttribute("PhumelelePortfolio")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PhumelelePortfolio")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
