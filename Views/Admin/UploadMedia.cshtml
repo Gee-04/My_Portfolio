@@ -1,0 +1,57 @@
+@model PhumelelePortfolio.ViewModels.MediaUploadViewModel
+@{
+    ViewData["Title"] = "Upload Media";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1>Upload Media</h1>
+    <a asp-controller="Admin" asp-action="Edit" asp-route-id="@Model.JourneyEventId" class="btn-outline">← Back to Event</a>
+</div>
+
+<p class="admin-sub">Uploading for: <strong>@Model.EventTitle</strong></p>
+
+<form asp-controller="Admin" asp-action="UploadMedia" method="post" enctype="multipart/form-data" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="JourneyEventId" />
+    <input type="hidden" asp-for="EventTitle" />
+
+    <div class="form-group">
+        <label asp-for="Files">Select Files *</label>
+        <div class="file-drop file-drop-lg">
+            <input asp-for="Files" type="file" multiple accept="image/*,video/*" class="file-input" id="mediaInput" />
+            <div class="file-drop-label">
+                <div class="upload-icon">↑</div>
+                <span>Drop photos and videos here</span>
+                <small>JPG, PNG, GIF, WebP, MP4, MOV, WebM · Max 50MB per file</small>
+            </div>
+        </div>
+        <div id="filePreview" class="file-preview"></div>
+        <span asp-validation-for="Files" class="field-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Caption">Caption <small>(optional, applied to all uploaded files)</small></label>
+        <input asp-for="Caption" class="form-control" placeholder="e.g. Team photo at the Hackathon" />
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Upload Files</button>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+const input = document.getElementById('mediaInput');
+const preview = document.getElementById('filePreview');
+input.addEventListener('change', () => {
+    preview.innerHTML = '';
+    Array.from(input.files).forEach(f => {
+        const chip = document.createElement('span');
+        chip.className = 'file-chip';
+        chip.textContent = `${f.name} (${(f.size/1024/1024).toFixed(1)} MB)`;
+        preview.appendChild(chip);
+    });
+});
+</script>
+}

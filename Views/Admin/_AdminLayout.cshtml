@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <div class="admin-sidebar">
+        <div class="admin-logo">
+            <span class="brand-initials">PS</span>
+            <span>Admin</span>
+        </div>
+        <nav class="admin-nav">
+            <a asp-controller="Home" asp-action="Index" target="_blank">← View Site</a>
+            <a asp-controller="Admin" asp-action="Dashboard" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">Dashboard</a>
+            <a asp-controller="Admin" asp-action="Create" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")">+ New Event</a>
+            <a asp-controller="Admin" asp-action="Logout" class="admin-logout">Logout</a>
+        </nav>
+    </div>
+
+    <div class="admin-main">
+        @if (TempData["Success"] != null)
+        {
+            <div class="toast toast-success">@TempData["Success"]</div>
+        }
+        @RenderBody()
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

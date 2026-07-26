@@ -1,0 +1,50 @@
+@model IEnumerable<PhumelelePortfolio.Models.JourneyEvent>
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1>Journey Events</h1>
+    <a asp-controller="Admin" asp-action="Create" class="btn-primary">+ New Event</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Featured</th>
+                <th>Media</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ev in Model)
+            {
+                <tr>
+                    <td class="td-sort">@ev.SortOrder</td>
+                    <td class="td-title">@ev.Title</td>
+                    <td><span class="badge-cat @ev.Category.ToLower()">@ev.Category</span></td>
+                    <td>@ev.EventDate.ToString("MMM yyyy")</td>
+                    <td>@(ev.IsFeatured ? "★" : "—")</td>
+                    <td>@ev.MediaItems.Count file(s)</td>
+                    <td class="td-actions">
+                        <a asp-controller="Admin" asp-action="Edit" asp-route-id="@ev.Id" class="btn-sm">Edit</a>
+                        <a asp-controller="Admin" asp-action="UploadMedia" asp-route-eventId="@ev.Id" class="btn-sm">Media</a>
+                        <a asp-controller="Journey" asp-action="Detail" asp-route-id="@ev.Id" target="_blank" class="btn-sm btn-ghost">View</a>
+                        <form asp-controller="Admin" asp-action="Delete" method="post" style="display:inline"
+                              onsubmit="return confirm('Delete \'@ev.Title\'? This cannot be undone.')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@ev.Id" />
+                            <button type="submit" class="btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

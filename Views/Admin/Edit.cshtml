@@ -1,0 +1,146 @@
+@model PhumelelePortfolio.ViewModels.JourneyEventFormViewModel
+@{
+    ViewData["Title"] = "Edit Event";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    var existingMedia = ViewBag.ExistingMedia as IEnumerable<PhumelelePortfolio.Models.MediaItem> ?? Enumerable.Empty<PhumelelePortfolio.Models.MediaItem>();
+}
+
+<div class="admin-page-header">
+    <h1>Edit: @Model.Title</h1>
+    <div>
+        <a asp-controller="Journey" asp-action="Detail" asp-route-id="@Model.Id" target="_blank" class="btn-outline">View Live</a>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn-outline">← Back</a>
+    </div>
+</div>
+
+<form asp-controller="Admin" asp-action="Edit" method="post" enctype="multipart/form-data" class="admin-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-row">
+        <div class="form-group flex-2">
+            <label asp-for="Title">Title *</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Category">Category *</label>
+            <select asp-for="Category" class="form-control">
+                <option value="">— Select —</option>
+                <option value="Milestone">Milestone</option>
+                <option value="Achievement">Achievement</option>
+                <option value="Project">Project</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Event">Event</option>
+            </select>
+            <span asp-validation-for="Category" class="field-error"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ShortDescription">Short Description *</label>
+        <textarea asp-for="ShortDescription" class="form-control" rows="3" maxlength="500"></textarea>
+        <span asp-validation-for="ShortDescription" class="field-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FullDescription">Full Description *</label>
+        <textarea asp-for="FullDescription" class="form-control" rows="8"></textarea>
+        <span asp-validation-for="FullDescription" class="field-error"></span>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label asp-for="EventDate">Date *</label>
+            <input asp-for="EventDate" type="date" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="Location">Location</label>
+            <input asp-for="Location" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="SortOrder">Sort Order</label>
+            <input asp-for="SortOrder" type="number" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group form-check">
+        <input asp-for="IsFeatured" type="checkbox" class="check-input" />
+        <label asp-for="IsFeatured">Feature on homepage</label>
+    </div>
+
+    <div class="form-group">
+        <label>Add More Photos / Videos</label>
+        <div class="file-drop">
+            <input asp-for="MediaFiles" type="file" multiple accept="image/*,video/*" class="file-input" id="mediaInput" />
+            <div class="file-drop-label">
+                <span>Drop files here or click to browse</span>
+                <small>Images: JPG, PNG · Videos: MP4, MOV</small>
+            </div>
+        </div>
+        <div id="filePreview" class="file-preview"></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">Save Changes</button>
+    </div>
+</form>
+
+<!-- EXISTING MEDIA -->
+@if (existingMedia.Any())
+{
+    <div class="admin-media-section">
+        <h3>Existing Media (@existingMedia.Count() files)</h3>
+        <div class="admin-media-grid">
+            @foreach (var m in existingMedia)
+            {
+                <div class="admin-media-item @(m.IsHero ? "is-hero" : "")">
+                    @if (m.MediaType == "image")
+                    {
+                        <img src="@m.FilePath" alt="@m.Caption" />
+                    }
+                    else
+                    {
+                        <video src="@m.FilePath" muted></video>
+                        <span class="media-type-tag">VIDEO</span>
+                    }
+                    @if (m.IsHero) { <span class="hero-badge-tag">★ Hero</span> }
+                    <div class="admin-media-actions">
+                        @if (m.MediaType == "image" && !m.IsHero)
+                        {
+                            <form asp-controller="Admin" asp-action="SetHero" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="mediaId" value="@m.Id" />
+                                <input type="hidden" name="eventId" value="@Model.Id" />
+                                <button type="submit" class="btn-sm">Set Hero</button>
+                            </form>
+                        }
+                        <form asp-controller="Admin" asp-action="DeleteMedia" method="post" style="display:inline"
+                              onsubmit="return confirm('Delete this file?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@m.Id" />
+                            <input type="hidden" name="eventId" value="@Model.Id" />
+                            <button type="submit" class="btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script>
+const input = document.getElementById('mediaInput');
+const preview = document.getElementById('filePreview');
+input.addEventListener('change', () => {
+    preview.innerHTML = '';
+    Array.from(input.files).forEach(f => {
+        const tag = document.createElement('span');
+        tag.className = 'file-chip';
+        tag.textContent = f.name;
+        preview.appendChild(tag);
+    });
+});
+</script>
+}

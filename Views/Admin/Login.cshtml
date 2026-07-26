@@ -1,0 +1,41 @@
+@model PhumelelePortfolio.ViewModels.AdminLoginViewModel
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-logo">
+            <span class="brand-initials">PS</span>
+        </div>
+        <h1 class="login-title">Admin Panel</h1>
+        <p class="login-sub">Phumelela Sesoana Portfolio</p>
+
+        <form asp-controller="Admin" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter admin password" autofocus />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ContainsKey(""))
+            {
+                <div class="form-error">Incorrect password. Try again.</div>
+            }
+            <button type="submit" class="btn-primary full-width">Login</button>
+        </form>
+
+        <a asp-controller="Home" asp-action="Index" class="login-back">← Back to Portfolio</a>
+    </div>
+</body>
+</html>

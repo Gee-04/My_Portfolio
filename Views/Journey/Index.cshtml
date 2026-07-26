@@ -1,0 +1,68 @@
+@model PhumelelePortfolio.ViewModels.TimelineViewModel
+@{
+    ViewData["Title"] = "My Journey";
+}
+
+<div class="page-header">
+    <div class="section-inner">
+        <h1 class="page-title">My <span class="accent">Journey</span></h1>
+        <p class="page-subtitle">Every event, achievement, and project that shaped who I am in tech.</p>
+
+        <!-- Category filter -->
+        <div class="filter-bar">
+            <a class="filter-btn @(Model.FilterCategory == null ? "active" : "")"
+               asp-controller="Journey" asp-action="Index">All</a>
+            @foreach (var cat in Model.Categories)
+            {
+                <a class="filter-btn @(Model.FilterCategory == cat ? "active" : "")"
+                   asp-controller="Journey" asp-action="Index" asp-route-category="@cat">@cat</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="timeline-wrap">
+    <div class="timeline-line"></div>
+
+    @{int idx = 0;}
+    @foreach (var ev in Model.Events)
+    {
+        var side = idx % 2 == 0 ? "left" : "right";
+        var hero = ev.MediaItems.FirstOrDefault(m => m.IsHero) ?? ev.MediaItems.FirstOrDefault(m => m.MediaType == "image");
+        idx++;
+        <div class="timeline-item @side">
+            <div class="timeline-dot @ev.Category.ToLower()"></div>
+            <a class="timeline-card" asp-controller="Journey" asp-action="Detail" asp-route-id="@ev.Id">
+                @if (hero != null)
+                {
+                    <div class="tcard-img">
+                        <img src="@hero.FilePath" alt="@ev.Title" loading="lazy" />
+                    </div>
+                }
+                <div class="tcard-body">
+                    <div class="tcard-meta">
+                        <span class="tcard-cat @ev.Category.ToLower()">@ev.Category</span>
+                        <time>@ev.EventDate.ToString("MMMM yyyy")</time>
+                    </div>
+                    <h3>@ev.Title</h3>
+                    <p>@ev.ShortDescription</p>
+                    @if (ev.MediaItems.Any())
+                    {
+                        <span class="tcard-media-count">
+                            @ev.MediaItems.Count(m => m.MediaType == "image") photo(s)
+                            @if (ev.MediaItems.Any(m => m.MediaType == "video")) { <span>+ video</span> }
+                        </span>
+                    }
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+@if (!Model.Events.Any())
+{
+    <div class="empty-state">
+        <p>No events found for this category.</p>
+        <a asp-controller="Journey" asp-action="Index">Show all →</a>
+    </div>
+}

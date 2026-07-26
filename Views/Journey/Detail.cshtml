@@ -1,0 +1,150 @@
+@model PhumelelePortfolio.ViewModels.JourneyDetailViewModel
+@{
+    ViewData["Title"] = Model.Event.Title;
+    var images = Model.Event.MediaItems.Where(m => m.MediaType == "image").ToList();
+    var videos = Model.Event.MediaItems.Where(m => m.MediaType == "video").ToList();
+}
+
+<div class="detail-hero">
+    @{
+        var heroImg = images.FirstOrDefault(m => m.IsHero) ?? images.FirstOrDefault();
+    }
+    @if (heroImg != null)
+    {
+        <img class="detail-hero-img" src="@heroImg.FilePath" alt="@Model.Event.Title" />
+        <div class="detail-hero-overlay"></div>
+    }
+    <div class="detail-hero-content">
+        <div class="section-inner">
+            <a asp-controller="Journey" asp-action="Index" class="back-link">← Back to Journey</a>
+            <span class="detail-cat @Model.Event.Category.ToLower()">@Model.Event.Category</span>
+            <h1 class="detail-title">@Model.Event.Title</h1>
+            <div class="detail-meta">
+                <span>@Model.Event.EventDate.ToString("MMMM yyyy")</span>
+                @if (!string.IsNullOrEmpty(Model.Event.Location))
+                {
+                    <span>· @Model.Event.Location</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="detail-body">
+    <div class="section-inner detail-grid">
+
+        <!-- MAIN CONTENT -->
+        <div class="detail-main">
+            <div class="detail-text">
+                @Html.Raw(Model.Event.FullDescription.Replace("\n", "<br/>"))
+            </div>
+
+            <!-- PHOTO GALLERY -->
+            @if (images.Any())
+            {
+                <div class="gallery-section">
+                    <h3 class="gallery-title">Photos</h3>
+                    <div class="gallery-grid">
+                        @foreach (var img in images)
+                        {
+                            <div class="gallery-item" onclick="openLightbox('@img.FilePath', '@(img.Caption ?? "")')">
+                                <img src="@img.FilePath" alt="@img.Caption" loading="lazy" />
+                                @if (!string.IsNullOrEmpty(img.Caption))
+                                {
+                                    <span class="gallery-caption">@img.Caption</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- VIDEOS -->
+            @if (videos.Any())
+            {
+                <div class="video-section">
+                    <h3 class="gallery-title">Videos</h3>
+                    <div class="video-grid">
+                        @foreach (var vid in videos)
+                        {
+                            <div class="video-item">
+                                <video controls preload="metadata" poster="">
+                                    <source src="@vid.FilePath" type="video/mp4" />
+                                    Your browser does not support video.
+                                </video>
+                                @if (!string.IsNullOrEmpty(vid.Caption))
+                                {
+                                    <p class="video-caption">@vid.Caption</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="detail-sidebar">
+            <div class="sidebar-card">
+                <h4>Event Details</h4>
+                <dl>
+                    <dt>Date</dt>
+                    <dd>@Model.Event.EventDate.ToString("dd MMM yyyy")</dd>
+                    @if (!string.IsNullOrEmpty(Model.Event.Location))
+                    {
+                        <dt>Location</dt>
+                        <dd>@Model.Event.Location</dd>
+                    }
+                    <dt>Category</dt>
+                    <dd><span class="badge-cat @Model.Event.Category.ToLower()">@Model.Event.Category</span></dd>
+                    @if (images.Any() || videos.Any())
+                    {
+                        <dt>Media</dt>
+                        <dd>@images.Count photo(s) · @videos.Count video(s)</dd>
+                    }
+                </dl>
+            </div>
+
+            @if (Model.RelatedEvents.Any())
+            {
+                <div class="sidebar-card">
+                    <h4>Related Events</h4>
+                    <ul class="related-list">
+                        @foreach (var rel in Model.RelatedEvents)
+                        {
+                            <li>
+                                <a asp-controller="Journey" asp-action="Detail" asp-route-id="@rel.Id">
+                                    <span class="rel-date">@rel.EventDate.ToString("MMM yyyy")</span>
+                                    @rel.Title
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </aside>
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+</div>
+
+@section Scripts {
+<script>
+function openLightbox(src, caption) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+}

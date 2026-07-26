@@ -1,0 +1,151 @@
+@model PhumelelePortfolio.ViewModels.TimelineViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg-text">CODE</div>
+    <div class="hero-inner">
+        <div class="hero-photo-wrap">
+            <div class="hero-photo">
+                <img src="/uploads/images/profile.jpg" alt="Phumelela Sesoana"
+                     onerror="this.style.display='none'; document.getElementById('hero-initials').style.display='flex'" />
+                <div id="hero-initials" class="hero-initials" style="display:none">PS</div>
+            </div>
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Final Year BSc IT
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-label">Computer Science &amp; Informatics · UFS</p>
+            <h1 class="hero-name">Phumelela<br><span class="name-accent">Sesoana</span></h1>
+            <p class="hero-tagline">Building software that solves real problems.</p>
+            <p class="hero-bio">
+                Final-year BSc IT student at the University of the Free State, specialising in
+                C#, ASP.NET MVC, and database development. Hackathon winner. Golden Key invitee.
+                Peer mentor. Constantly building.
+            </p>
+
+            <div class="hero-skills">
+                @foreach (var skill in new[] { "C#", "ASP.NET MVC", "SQL Server", "Entity Framework", "OOP", "JavaScript" })
+                {
+                    <span class="skill-tag">@skill</span>
+                }
+            </div>
+
+            <div class="hero-cta">
+                <a asp-controller="Journey" asp-action="Index" class="btn-primary">View My Journey</a>
+                <a asp-controller="Home" asp-action="Resume" class="btn-outline">Download CV</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-num">1st</span>
+            <span class="stat-label">ITSA Hackathon</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-num">2026</span>
+            <span class="stat-label">Golden Key Invite</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Years at UFS</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-num">Final</span>
+            <span class="stat-label">Semester Ahead</span>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED JOURNEY -->
+<section class="featured-section">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2 class="section-title">Key Moments</h2>
+            <a asp-controller="Journey" asp-action="Index" class="section-link">Full timeline →</a>
+        </div>
+
+        <div class="cards-grid">
+            @foreach (var ev in Model.Events)
+            {
+                var hero = ev.MediaItems.FirstOrDefault(m => m.IsHero) ?? ev.MediaItems.FirstOrDefault(m => m.MediaType == "image");
+                <article class="journey-card" onclick="window.location='@Url.Action("Detail", "Journey", new { id = ev.Id })'">
+                    <div class="card-media">
+                        @if (hero != null)
+                        {
+                            <img src="@hero.FilePath" alt="@ev.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="card-media-placeholder">
+                                <span class="card-media-icon">@ev.Category.Substring(0, 1)</span>
+                            </div>
+                        }
+                        <span class="card-category @ev.Category.ToLower()">@ev.Category</span>
+                    </div>
+                    <div class="card-body">
+                        <time class="card-date">@ev.EventDate.ToString("MMM yyyy")</time>
+                        <h3 class="card-title">@ev.Title</h3>
+                        <p class="card-desc">@ev.ShortDescription</p>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section class="skills-section">
+    <div class="section-inner">
+        <h2 class="section-title">Technical Stack</h2>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h4>Languages</h4>
+                <ul>
+                    <li>C#</li>
+                    <li>SQL (T-SQL)</li>
+                    <li>JavaScript</li>
+                    <li>HTML / CSS</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h4>Frameworks</h4>
+                <ul>
+                    <li>ASP.NET MVC</li>
+                    <li>Entity Framework</li>
+                    <li>Bootstrap</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h4>Tools</h4>
+                <ul>
+                    <li>Visual Studio 2022</li>
+                    <li>SQL Server</li>
+                    <li>Git / GitHub</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h4>Concepts</h4>
+                <ul>
+                    <li>OOP</li>
+                    <li>MVC Architecture</li>
+                    <li>Repository Pattern</li>
+                    <li>Database Design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
