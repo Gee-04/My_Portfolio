@@ -20,13 +20,12 @@
         </div>
 
         <div class="hero-content">
-            <p class="hero-label">Computer Science &amp; Informatics · UFS</p>
+            <p class="hero-label">Final Year BSc Computer Science · Aspiring Software Engineer</p>
             <h1 class="hero-name">Phumelela<br><span class="name-accent">Sesoana</span></h1>
-            <p class="hero-tagline">Building software that solves real problems.</p>
+            <p class="hero-tagline">ABOUT  @* Building software that solves real problems. *@</p>
             <p class="hero-bio">
-                Final-year BSc IT student at the University of the Free State, specialising in
-                C#, ASP.NET MVC, and database development. Hackathon winner. Golden Key invitee.
-                Peer mentor. Constantly building.
+                I’m a final-year IT student majoring in Computer Science and Business Management, with a growing passion for software development and cloud computing.
+                I'm a naturally curious and self-driven learner who enjoys building real-world projects that solve meaningful problems.
             </p>
 
             <div class="hero-skills">
@@ -44,7 +43,152 @@
     </div>
 </section>
 
-<!-- STATS BAR -->
+<!--New code from claude-->
+<!--Projects-->
+<section class="Projects">
+    <div class="section inner">
+        <h2 class="section-title">My <span class="ascent">Projects</span></h2>
+        
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <span class="project-tag">ASP.NET MVC</span>
+                </div>
+                <h3 class="project-title">Event Management System</h3>
+                <p class="project-desc">
+                     A full event management system built with ASP.NET MVC, Entity Framework,
+                    and SQL Server. Covers event registration, attendee management, and database
+                    integration using the Repository Pattern.
+                </p>
+                <div class="project-stack">
+                    <span>C#</span><span>ASP.NET MVC</span><span>SQL Server</span><span>Entity Framework</span>
+                </div>
+                <a href="#" class="project-link">View on GitHub →</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <span class="project-tag">Database Design</span>
+                </div>
+                <h3 class="project-title">Book Reading Database System</h3>
+                <p class="project-desc">
+                    A relational database designed for a Choose-Your-Own-Adventure reading platform.
+                    Features reader management, book tracking, reading progress, and quest history
+                    with full database normalisation.
+                </p>
+                <div class="project-stack">
+                    <span>SQL Server</span><span>T-SQL</span><span>Database Design</span>
+                </div>
+                <a href="#" class="project-link">View on GitHub →</a>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+@* <!--Code that was in the Journey/Index folder, what I want to do is to name it Projects and just list my projects with links to their repositories and description-->
+<section class="Projects">
+<div class="page-header">
+    <div class="section-inner">
+        <h1 class="page-title">My <span class="accent">Projects</span></h1>
+@*         <p class="page-subtitle">Every event, achievement, and project that shaped who I am in tech.</p> 
+
+        <!-- Category filter -->
+        <div class="filter-bar">
+            <a class="filter-btn @(Model.FilterCategory == null ? "active" : "")"
+               asp-controller="Journey" asp-action="Index">All</a>
+            @foreach (var cat in Model.Categories)
+            {
+                <a class="filter-btn @(Model.FilterCategory == cat ? "active" : "")"
+                   asp-controller="Journey" asp-action="Index" asp-route-category="@cat">@cat</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="timeline-wrap">
+    <div class="timeline-line"></div>
+
+    @{
+        int idx = 0;
+    }
+    @foreach (var ev in Model.Events)
+    {
+        var side = idx % 2 == 0 ? "left" : "right";
+        var hero = ev.MediaItems.FirstOrDefault(m => m.IsHero) ?? ev.MediaItems.FirstOrDefault(m => m.MediaType == "image");
+        idx++;
+        <div class="timeline-item @side">
+            <div class="timeline-dot @ev.Category.ToLower()"></div>
+            <a class="timeline-card" asp-controller="Journey" asp-action="Detail" asp-route-id="@ev.Id">
+                @if (hero != null)
+                {
+                    <div class="tcard-img">
+                        <img src="@hero.FilePath" alt="@ev.Title" loading="lazy" />
+                    </div>
+                }
+                <div class="tcard-body">
+                    <div class="tcard-meta">
+                        <span class="tcard-cat @ev.Category.ToLower()">@ev.Category</span>
+                        <time>@ev.EventDate.ToString("MMMM yyyy")</time>
+                    </div>
+                    <h3>@ev.Title</h3>
+                    <p>@ev.ShortDescription</p>
+                    @if (ev.MediaItems.Any())
+                    {
+                        <span class="tcard-media-count">
+                            @ev.MediaItems.Count(m => m.MediaType == "image") photo(s)
+                            @if (ev.MediaItems.Any(m => m.MediaType == "video"))
+                            {
+                                <span>+ video</span>
+                            }
+                        </span>
+                    }
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+@if (!Model.Events.Any())
+{
+    <div class="empty-state">
+        <p>No events found for this category.</p>
+        <a asp-controller="Journey" asp-action="Index">Show all →</a>
+    </div>
+}
+</section> *@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- I will come back for improvements when we have time, for now let's just made the portfolio simple-->
+
+<!-- STATS BAR 
 <section class="stats-bar">
     <div class="stats-inner">
         <div class="stat-item">
@@ -67,9 +211,9 @@
             <span class="stat-label">Semester Ahead</span>
         </div>
     </div>
-</section>
+</section>-->
 
-<!-- FEATURED JOURNEY -->
+<!-- FEATURED JOURNEY
 <section class="featured-section">
     <div class="section-inner">
         <div class="section-header">
@@ -77,7 +221,7 @@
             <a asp-controller="Journey" asp-action="Index" class="section-link">Full timeline →</a>
         </div>
 
-        <div class="cards-grid">
+       @*  <div class="cards-grid">
             @foreach (var ev in Model.Events)
             {
                 var hero = ev.MediaItems.FirstOrDefault(m => m.IsHero) ?? ev.MediaItems.FirstOrDefault(m => m.MediaType == "image");
@@ -102,12 +246,12 @@
                         <span class="card-arrow">→</span>
                     </div>
                 </article>
-            }
+            } *@
         </div>
     </div>
-</section>
+</section> -->
 
-<!-- SKILLS SECTION -->
+<!-- SKILLS SECTION 
 <section class="skills-section">
     <div class="section-inner">
         <h2 class="section-title">Technical Stack</h2>
@@ -148,4 +292,4 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
