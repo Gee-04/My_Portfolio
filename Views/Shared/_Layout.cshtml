@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] — Phumelela Sesoana</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+   
+   @*  This is a performance hint to the browser. It's saying: "Hey browser, before you even need to download the font, go ahead and open a connection to Google's font server now."
+    It doesn't download anything yet, it just prepares the pipeline. *@
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    @* Walking through the above code to get the fonts *@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
+  @*  @*  Navbar 
     <nav class="navbar">
         <div class="nav-inner">
             <a class="nav-brand" asp-controller="Home" asp-action="Index">
@@ -29,7 +33,7 @@
                 </li>
             </ul>
         </div>
-    </nav>
+    </nav> *@
 
     @if (TempData["Success"] != null)
     {
@@ -47,7 +51,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <p>&copy; @DateTime.Now.Year Phumelela Sesoana · BSc IT · University of the Free State</p>
-            <p class="footer-sub">Built with ASP.NET MVC · C# · SQL Server</p>
+            <p class="footer-sub">Built with ASP.NET MVC · C# </p>
         </div>
     </footer>
 
